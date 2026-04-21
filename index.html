@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 3 - Julia Dudlak</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 900px;
+      margin: 40px auto;
+      line-height: 1.5;
+      padding: 0 16px;
+    }
+
+    button {
+      margin: 8px 8px 8px 0;
+      padding: 10px 16px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .section {
+      margin-top: 28px;
+      padding-top: 12px;
+      border-top: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+  <h1>Lab 3 - Julia Dudlak</h1>
+
+  <div class="section">
+    <h2>Audio Controls</h2>
+    <button id="playBrook">Play Babbling Brook</button>
+    <button id="stopBrook">Stop Babbling Brook</button>
+    <button id="playWind">Play Wind + Gusts</button>
+    <button id="stopWind">Stop Wind + Gusts</button>
+  </div>
+
+  <div class="section">
+    <h2>Part II Writeup</h2>
+
+
+  <img src="diagram.png" alt="Audio Signal Flow Diagram"
+       style="max-width:50%; margin-top:15px; border:1px solid #ccc;">
+    <p>
+    I chose to create a wind sound with occasional gusts in WebAudio. I started with brown noise as the
+    base sound source, since noise is ideal for modeling natural,
+    non-regular sounds like wind. I shaped the base noise using a highpass filter to remove very low
+    frequencies and a lowpass filter to soften the harsher high frequencies.
+    This produced a smoother, more airy texture that better resembles wind.
+  </p>
+
+  <p>
+    To make the sound feel more dynamic and natural, I used a slow LFO to modulate the amplitude of the noise. This causes the
+    sound to gradually rise and fall in volume, mimicking the way wind intensity
+    changes over time.
+    To simulate gusts, I added a second layer of filtered noise with a slightly
+    higher frequency range. I controlled the amplitude of this layer using
+    another slow oscillator so that it fades in and out independently from the
+    base wind sound, creating occasional bursts of stronger wind.
+  </p>
+
+  <p>
+    I also added subtle modulation to the filter cutoff frequency to introduce
+    small variations in the tone over time. Overall, the sound is built using
+    noise generation, filtering, and low-frequency modulation, which in combination
+    create a more organic, "ebb and flow" wind effect.
+  </p>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
